@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: isl-frontend
+  namespace: isl-system
+  labels:
+    app: isl-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: isl-frontend
+  template:
+    metadata:
+      labels:
+        app: isl-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: isl-frontend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: isl-frontend-svc
+  namespace: isl-system
+spec:
+  selector:
+    app: isl-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+  type: LoadBalancer

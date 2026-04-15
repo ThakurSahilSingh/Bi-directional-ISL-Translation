@@ -1,0 +1,59 @@
+.avatar-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.avatar-canvas {
+  border-radius: var(--radius);
+  border: 2px solid var(--border);
+  background: var(--bg-secondary);
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  box-shadow: 0 4px 24px rgba(233, 69, 96, 0.15);
+}
+
+/* Scrub / seek bar */
+.scrub-bar {
+  width: 100%;
+  max-width: 400px;
+  accent-color: var(--accent, #e94560);
+  cursor: pointer;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.avatar-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Speed selector */
+.speed-select {
+  background: var(--bg-secondary, #1a1a2e);
+  color: var(--text-primary, #fff);
+  border: 1px solid var(--border, #2d2d44);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.speed-select:focus {
+  border-color: var(--accent, #e94560);
+}
+
+.frame-counter {
+  color: var(--text-secondary, #888);
+  font-size: 13px;
+  min-width: 70px;
+  text-align: center;
+}
